@@ -148,10 +148,7 @@ public sealed class Tray : IHostedService
         _icon.Dispose();
     }
 
-    private static void OpenUrl(string url)
-    {
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
-    }
+    private static void OpenUrl(string url) => SettingsWindow.Open(url);
 
     private static void Open(string app, string path)
     {

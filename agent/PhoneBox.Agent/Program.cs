@@ -45,7 +45,11 @@ if (!firstInstance)
     // the installed agent listens on the port it started on: a port saved since then waits for its restart (#682)
     var running = endpoint.FromArgument ? endpoint
         : endpoint with { Port = HookPorts.ReadPort(Path.Combine(configDir, HookPorts.RunningPortFile)) ?? endpoint.Port };
+#if WINDOWS
+    SettingsWindow.RunStandalone(running.SettingsUrl);
+#else
     try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(running.SettingsUrl) { UseShellExecute = true }); } catch { }
+#endif
     return;
 }
 
